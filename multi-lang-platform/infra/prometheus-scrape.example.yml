@@ -1,0 +1,11 @@
+# Example fragment — wire into your own prometheus.yml
+scrape_configs:
+  - job_name: java-core-engine
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ['java-core-engine:8080']
+
+  - job_name: node-gateway
+    metrics_path: /health
+    static_configs:
+      - targets: ['node-gateway:4000']

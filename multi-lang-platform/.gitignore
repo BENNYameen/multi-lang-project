@@ -1,0 +1,38 @@
+# Build
+target/
+dist/
+build/
+*.class
+*.jar
+*.war
+node_modules/
+.npm
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.project
+.settings/
+
+# Env / secrets
+.env
+.env.local
+*.pem
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Test / coverage
+coverage/
+.nyc_output/
+
+# Misc
+*.swp
+.angular/

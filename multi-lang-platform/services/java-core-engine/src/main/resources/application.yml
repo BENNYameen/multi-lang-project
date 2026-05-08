@@ -1,0 +1,46 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: java-core-engine
+  datasource:
+    url: jdbc:postgresql://localhost:5432/java_core
+    username: core
+    password: core_secret_change_me
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+  flyway:
+    enabled: true
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: java-core-engine
+      auto-offset-reset: earliest
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+
+# TODO: replace with vault / k8s secrets
+java-core:
+  jwt:
+    secret: "dev-only-change-in-prod-use-vault-min-256-chars-please-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    expiration-ms: 3600000
+  gateway-base-url: http://localhost:4000
+
+logging:
+  level:
+    com.enterprise.core: DEBUG
+    org.apache.kafka: WARN

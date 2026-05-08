@@ -1,0 +1,44 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: node-gateway
+spec:
+  selector:
+    app: node-gateway
+  ports:
+    - port: 4000
+      targetPort: 4000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: node-gateway
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: node-gateway
+  template:
+    metadata:
+      labels:
+        app: node-gateway
+    spec:
+      containers:
+        - name: node
+          image: your-registry/node-gateway:latest
+          ports:
+            - containerPort: 4000
+          env:
+            - name: PORT
+              value: "4000"
+            - name: MONGODB_URI
+              value: mongodb://mongo:27017/gateway_audit
+            - name: REDIS_URL
+              value: redis://redis:6379
+            - name: JAVA_CORE_URL
+              value: http://java-core-engine:8080
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: platform-secrets
+                  key: jwt-secret

@@ -1,0 +1,46 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: java-core-engine
+spec:
+  selector:
+    app: java-core-engine
+  ports:
+    - port: 8080
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: java-core-engine
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: java-core-engine
+  template:
+    metadata:
+      labels:
+        app: java-core-engine
+    spec:
+      containers:
+        - name: java
+          image: your-registry/java-core-engine:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: docker
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:postgresql://postgres:5432/java_core
+            - name: SPRING_KAFKA_BOOTSTRAP_SERVERS
+              value: kafka:9092
+            - name: SPRING_DATA_REDIS_HOST
+              value: redis
+            - name: JAVA_CORE_JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: platform-secrets
+                  key: jwt-secret
+            - name: GATEWAY_BASE_URL
+              value: http://node-gateway:4000

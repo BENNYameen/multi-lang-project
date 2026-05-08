@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:coretest;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: false
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+java-core:
+  jwt:
+    secret: "dev-only-change-in-prod-use-vault-min-256-chars-please-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+
+logging:
+  level:
+    root: WARN

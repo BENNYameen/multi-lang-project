@@ -1,0 +1,37 @@
+```mermaid
+flowchart LR
+  subgraph clients
+    U[Clients / curl / Postman]
+  end
+
+  subgraph edge
+    N[Nginx :80]
+  end
+
+  subgraph gateway["node-gateway"]
+    E[Express + middleware]
+    S[Socket.IO hub]
+    M[(MongoDB audit)]
+    RQ[Redis list notify:queue]
+  end
+
+  subgraph core["java-core-engine"]
+    J[Spring Boot REST]
+    PG[(PostgreSQL)]
+    RC[Redis cache inv:sku:*]
+    K{{Kafka}}
+    F[Flyway migrations]
+  end
+
+  U --> N
+  N -->|"/api/v1/*"| E
+  E -->|proxy REST| J
+  J --> PG
+  J --> RC
+  J --> K
+  F --> PG
+  E --> M
+  E --> RQ
+  J -->|internal notify| E
+  S --> U
+```

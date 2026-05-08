@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://postgres:5432/java_core}
+    username: ${SPRING_DATASOURCE_USERNAME:core}
+    password: ${SPRING_DATASOURCE_PASSWORD:core_secret_change_me}
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:redis}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:kafka:29092}
+
+java-core:
+  jwt:
+    secret: ${JAVA_CORE_JWT_SECRET:dev-only-change-in-prod-use-vault-min-256-chars-please-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+  gateway-base-url: ${GATEWAY_BASE_URL:http://node-gateway:4000}

@@ -1,0 +1,10 @@
+{
+  "correlationHeader": "X-Correlation-ID",
+  "kafkaTopics": {
+    "ordersCreated": "orders.created",
+    "inventoryAdjust": "inventory.adjust",
+    "paymentCommands": "payment.commands",
+    "paymentDlq": "payment.commands.dlq"
+  },
+  "notes": "Duplicated constants also appear in Java (CorrelationIds) and Node (constants.ts) — consolidate in a real org."
+}

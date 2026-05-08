@@ -1,0 +1,55 @@
+{
+  "info": {
+    "name": "multi-lang-platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base", "value": "http://localhost/api/v1" },
+    { "key": "java", "value": "http://localhost:8080" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "auth login (buyer)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"buyer@example.com\",\n  \"password\": \"password\"\n}"
+        },
+        "url": "{{base}}/auth/login"
+      }
+    },
+    {
+      "name": "inventory SKU-DEMO-1",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/inventory/SKU-DEMO-1"
+      }
+    },
+    {
+      "name": "orders create (needs token)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "X-Correlation-ID", "value": "postman-demo-1" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"lines\": [\n    { \"sku\": \"SKU-DEMO-1\", \"qty\": 1, \"unitPriceCents\": 1500 }\n  ]\n}"
+        },
+        "url": "{{base}}/orders"
+      }
+    },
+    {
+      "name": "Java swagger (direct)",
+      "request": {
+        "method": "GET",
+        "url": "{{java}}/swagger-ui/index.html"
+      }
+    }
+  ]
+}
