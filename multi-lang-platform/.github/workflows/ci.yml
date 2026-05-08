@@ -15,22 +15,30 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: maven
-      - name: Test java-core-engine
+      - name: Verify java-core-engine (tests + SpotBugs + PMD/CPD)
         working-directory: multi-lang-platform/services/java-core-engine
-        run: mvn -B test
+        run: mvn -B verify
 
   node:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: npm
-          cache-dependency-path: multi-lang-platform/services/node-gateway/package-lock.json
-      - name: Install and test
+          cache: pnpm
+          cache-dependency-path: multi-lang-platform/services/node-gateway/pnpm-lock.yaml
+      - name: Install, analyze, test
         working-directory: multi-lang-platform/services/node-gateway
         run: |
-          npm install
-          npm run build
-          npm test
+          pnpm install --frozen-lockfile
+          pnpm audit
+          pnpm exec biome check .
+          node scripts/ts_all_defs_uses.mjs > /dev/null
+          pnpm run build
+          pnpm run test
+          pnpm run test:coverage
+          pnpm run stryker

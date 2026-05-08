@@ -1,6 +1,6 @@
-import { Request, Response, NextFunction } from 'express';
-import { v4 as uuid } from 'uuid';
-import { CORRELATION_HEADER } from '../constants';
+import type { NextFunction, Request, Response } from "express";
+import { v4 as uuid } from "uuid";
+import { CORRELATION_HEADER } from "../constants";
 
 export function correlationMiddleware(req: Request, res: Response, next: NextFunction) {
   let cid = req.header(CORRELATION_HEADER);

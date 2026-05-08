@@ -1,1 +1,1 @@
-export const CORRELATION_HEADER = 'X-Correlation-ID';
+export const CORRELATION_HEADER = "X-Correlation-ID";

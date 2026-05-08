@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="training-minimal"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.net/ruleset_pmd_schema_2_0_0.xsd">
+  <description>Minimal rule so PMD always has a valid ruleset and writes pmd.xml.</description>
+  <rule ref="category/java/codestyle.xml/UnnecessaryImport"/>
+</ruleset>

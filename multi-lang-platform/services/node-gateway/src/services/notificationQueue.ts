@@ -1,5 +1,5 @@
-import Redis from 'ioredis';
-import { env } from '../config/env';
+import Redis from "ioredis";
+import { env } from "../config/env";
 
 let client: Redis | null = null;
 
@@ -10,7 +10,7 @@ export function getRedis(): Redis {
   return client;
 }
 
-const Q = 'notify:queue';
+const Q = "notify:queue";
 
 export async function enqueueNotify(payload: object): Promise<void> {
   const r = getRedis();

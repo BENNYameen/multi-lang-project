@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter>
+  <Match>
+    <Class name="com.enterprise.core.CoreEngineApplication"/>
+    <Method name="main" params="[Ljava/lang/String;" returns="void"/>
+  </Match>
+  <Match>
+    <Bug pattern="REC_CATCH_EXCEPTION"/>
+    <Class name="~com\.enterprise\.core\..*"/>
+  </Match>
+</FindBugsFilter>

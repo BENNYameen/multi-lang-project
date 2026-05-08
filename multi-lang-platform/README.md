@@ -54,24 +54,32 @@ Profile **`docker`** is activated in Compose (`SPRING_PROFILES_ACTIVE=docker`).
 
 ```bash
 cd services/node-gateway
-npm install
-cp .env.example .env   # if you add one; otherwise defaults match compose env names
-npm run dev
+pnpm install --frozen-lockfile
+cp .env.example .env   # optional; defaults match typical local ports
+pnpm run dev           # tsx src/server.ts
+pnpm run build
+pnpm run test
+pnpm run test:coverage   # vitest + v8 coverage -> coverage/
+pnpm exec biome check .
+pnpm run stryker
+node scripts/ts_all_defs_uses.mjs
 ```
 
-Set `JAVA_CORE_URL` to the Java base URL (e.g. `http://localhost:8080`).
+See [`docs/STATIC_ANALYSIS.md`](docs/STATIC_ANALYSIS.md) for SpotBugs / PMD / CPD paths and CI hints.
 
 ## Tests
 
 ```bash
 # Java (JDK 21)
 cd services/java-core-engine && mvn test
+# CI parity (tests + SpotBugs + PMD/CPD):
+# mvn verify
 
-# Node
-cd services/node-gateway && npm test
+# Node (pnpm + Vitest)
+cd services/node-gateway && pnpm install && pnpm run test
 ```
 
-Jest is configured with `forceExit: true` to mask a leaky timer warning from the worker stub (called out in `docs/TECH_DEBT.md`).
+Vitest replaced Jest for coverage / Stryker compatibility. See [`docs/STATIC_ANALYSIS.md`](docs/STATIC_ANALYSIS.md) for analyzer outputs and `pnpm` commands.
 
 ## API flow (happy path)
 
@@ -82,6 +90,7 @@ Jest is configured with `forceExit: true` to mask a leaky timer warning from the
 
 ## Documentation
 
+- [`docs/STATIC_ANALYSIS.md`](docs/STATIC_ANALYSIS.md) — SpotBugs / PMD / CPD / Biome / pnpm CI paths
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — components and data stores
 - [`docs/SETUP.md`](docs/SETUP.md) — ports, env vars, troubleshooting
 - [`docs/TECH_DEBT.md`](docs/TECH_DEBT.md) — intentional issues for exercises
